@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>登高　杜甫 · 夔州深秋</title>
+<meta name="description" content="从一片落叶到不尽长江。看一分钟短片，沿八句诗走入三维夔峡。">
+<meta property="og:image" content="https://wanglu2016.github.io/denggao/cover.jpg">
+<link rel="icon" href="data:,"><link rel="stylesheet" href="ink.css"></head>
+<body>
+<section id="home">
+ <div class="veil"></div>
+ <header><span class="mark"><svg width="56" height="28" viewBox="0 0 56 28" fill="none" stroke="currentColor"><path d="M1 22 13 9 18 13 27 2 43 21M12 20 23 12 28 15 36 9 52 22M2 25H34M35 25H53"/><circle cx="44" cy="6" r="3.5" fill="#d77848" stroke="none"/></svg>夔州　·　大历二年</span><button onclick="panel('about')">作品与下载　↗</button></header>
+ <main>
+  <h1>登高<small>杜甫</small></h1>
+  <div class="actions"><button class="gold" onclick="film(0,true)"><span class="play"></span>看短片 <em>01:00</em></button>
+  <button onclick="enter('高台',57)">三维漫游　→</button></div>
+ </main>
+ <div class="side"><button onclick="panel('poetry')">逐句入景</button><i></i><button onclick="enter('相望',22)">舟台相望</button><i></i><button onclick="follow()">一叶入盏</button></div>
+</section>
+<section hidden id="world">
+ <canvas id="view"></canvas>
+ <div id="halves" hidden><span>台上望舟</span><span>舟头望台</span></div>
+ <div id="hud">
+  <header><button class="back" onclick="home()">←　登高</button><nav><button id="music">开声</button><button id="quality">轻量</button><button onclick="panel('help')">操作</button><button onclick="film(T,true)">看短片</button><button onclick="hideUI()" title="隐藏界面 H">⛶</button></nav></header>
+  <div id="touch"><div><b data-key="q">降</b><b data-key="w">前</b><b data-key="e">升</b></div><div><b data-key="a">左</b><b data-key="s">后</b><b data-key="d">右</b></div></div>
+  <footer>
+   <div class="row"><button id="line" onclick="panel('poetry')"></button><span id="tip">拖动画面环顾　·　WASD 移动　·　Q 降 E 升</span></div>
+   <div class="strip" id="spots"></div>
+   <div class="strip tools"><button id="run">继续</button><span id="clock"></span><input id="time" aria-label="时间" type="range" value="0" min="0" max="1439" step="1"><button id="speed">1×</button><button id="step">步行</button><button id="reset">复位</button></div>
+  </footer>
+ </div>
+ <button id="unhide" hidden onclick="hideUI()">☰</button>
+</section>
+<section hidden id="film"><header><button onclick="home()">←　登高</button><button onclick="take()">从这一帧进入三维　↗</button></header><video id="movie" controls playsinline preload="none" poster="cover.jpg"></video></section>
+<div id="load" hidden><span id="msg">正入夔峡</span><button id="retry" hidden>重试</button><button onclick="home()">返回</button></div>
+<dialog id="info">
+ <button class="close" onclick="this.parentElement.close()" aria-label="关闭">×</button>
+ <article id="poetry"><h2>登高　<small>杜甫</small></h2><p>点一句诗，停在那一刻。</p><div id="lines"></div></article>
+ <article id="help"><h2>漫游夔峡</h2>
+ <p>按住画面拖动可环顾。用滚轮或 W、S 前后移动，A、D 左右平移，Q、E 升降。按住 Shift 加速。手机长按方向键移动。相机能穿过山体，点「复位」回到当前机位。</p>
+ <p>按空格暂停。用左右方向键逐帧查看，按 H 收起界面。暂停时也能离开镜头。点诗句换景，点「电影」重新跟随运镜。</p>
+ <p>「相望」从高台和船头互看。点「追叶」慢放一片红叶落进空盏的过程。若设备卡顿，可切换到轻量模式。</p></article>
+ <article id="about"><h2>一叶入盏</h2>
+ <p>前三联铺开了天地、江流、万里、百年。到最后三个字，眼睛只需看一个酒杯。</p>
+ <p>这座高台离江面四十八米。台上的人没动，风把一片枫叶送进了杯里。高台的形制和高度、帆船与落叶都是为这次演绎所作的想象。</p>
+ <div class="files"><a href="Denggao.png" target="_blank">看主画　PNG ↗</a><a href="https://github.com/wanglu2016/denggao/releases/download/v1.0/Denggao.mp4" download>下载短片　MP4 ↓</a><a href="https://github.com/wanglu2016/denggao/releases/download/v1.0/Denggao.blend">下载工程　Blender ↓</a><a href="https://github.com/wanglu2016/denggao" target="_blank">源码与说明　GitHub ↗</a></div></article>
+</dialog>
+<audio id="sound" preload="none" src="sound.m4a"></audio>
+<script src="gorge.js"></script><script src="app.js"></script>
+</body></html>
