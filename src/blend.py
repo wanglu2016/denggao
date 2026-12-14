@@ -58,7 +58,7 @@ def sample(t,kind,center):
   an=5*age+a;an2=2*age+b
   return [x+1.57*(age-4.5)+np.sin(an2)*.56,y+np.cos(an2)*.44,54-age*1.17+.38*np.sin(an2)],[-an,an2]
  h=1-np.clip((t-49)/4.6,0,1);ang=[-16*h,10*h];h=h*h*(1.87-.87*h)
- return [x-h*(3.42+.78*np.sin(10*h)),y+h*(1.72+.53*np.sin(14*h)),z+h*(2.91+.19*np.sin(13*h))+np.clip((49-t)/.1,0,1)*4],ang
+ return [x-h*(3.42+.78*np.sin(10*h)),y+h*(1.72+.53*np.sin(14*h))-.91*np.maximum(0,1-((h-.425)/.205)**2)**2,z+h*(2.91+.19*np.sin(13*h))+np.clip((49-t)/.1,0,1)*4],ang
 for j,(name,nv,nf) in enumerate(groups):
  v=np.frombuffer(stream.read(56*nv),'f').reshape(-1,14)
  tri=np.frombuffer(stream.read(nf*12),'I').reshape(-1,3)

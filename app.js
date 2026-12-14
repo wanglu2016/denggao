@@ -10,7 +10,7 @@ function filmCam(t){
 }
 function leaf(t){
  let h=1-clamp((t-49)/4.6,0,1);h=h*h*(1.87-.87*h)
- return [1.23-h*(3.42+.78*sin(10*h)),-.67+h*(1.72+.53*sin(14*h)),48.274+h*(2.91+.19*sin(13*h))]
+ return [1.23-h*(3.42+.78*sin(10*h)),-.67+h*(1.72+.53*sin(14*h))-.91*max(0,1-((h-.425)/.205)**2)**2,48.274+h*(2.91+.19*sin(13*h))]
 }
 const boat=t=>[60.95+3*sin(t*.083+64),64+t*1.32-28+6.56,3.1+.062*sin(2*t)]
 const poet=[.065,.347,49.53]
@@ -26,6 +26,7 @@ const spots={
  '霜鬓':()=>[1.08,-1.77,49.56,.36,0,49.41,49],
  '电影':filmCam
 }
+let lift=0
 let mode='home',T=57,scene='高台',running=false,lite=location.hash==='#lite',mute=true,rate=1,pace=1.8,draw=null,loading=null,cam=null,free=false,dirty=true,last=0,request=0,keys=new Set(),drag=null
 function screenMode(m){
  mode=m;keys.clear();drag=null;$('info').close()
@@ -143,7 +144,7 @@ function tick(now){
   move(k('w','s'),k('d','a'),k('e','q'))
  }
  labels();dirty=false
- draw(cam,T,lite,scene==='相望'&&!free?[...boat(T),0,0,49,13]:null)
+ draw(cam,T,lite,scene==='相望'&&!free?[...plus(boat(T),[0,0,lift]),0,0,49,8.4]:null)
 }
 requestAnimationFrame(tick)
 const hash=location.hash.slice(1)
@@ -153,3 +154,6 @@ else if(hash==='leaf')follow()
 else if(hash==='pair')enter('相望',22)
 else if(hash==='read')panel('poetry')
 else if(/^take=\d+(\.\d+)?$/.test(hash))enter('电影',+hash.split('=')[1])
+$('lift').oninput=e=>{
+ lift=+e.target.value;$('height').textContent='升高 '+lift+' 米';dirty=true
+}

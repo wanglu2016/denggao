@@ -27,6 +27,6 @@ void main(){
   p.xy=mat2(cos(a),sin(a),-sin(a),cos(a))*p.xy;
   p+=root+vec3(r*cos(a),r*sin(a),2.4*cos(2.*a)+.5*sin(3.*t+bend));
  }
- if(kind==8.){float u=clamp((t-49.)/4.6,0.,1.),h=1.-u;float a=16.*h;float b=h*10.;p.xz=mat2(cos(a),sin(a),-sin(a),cos(a))*p.xz;p.xy=mat2(cos(b),sin(b),-sin(b),cos(b))*p.xy;h=h*h*(1.87-.87*h);p+=root+vec3(-h*(3.42+.78*sin(10.*h)),h*(1.72+.53*sin(14.*h)),h*(2.91+.19*sin(13.*h))+(1.-smoothstep(48.9,49.,t))*4.);}
+ if(kind==8.){float u=clamp((t-49.)/4.6,0.,1.),h=1.-u;float a=16.*h;float b=h*10.;p.xz=mat2(cos(a),sin(a),-sin(a),cos(a))*p.xz;p.xy=mat2(cos(b),sin(b),-sin(b),cos(b))*p.xy;h=h*h*(1.87-.87*h);p+=root+vec3(-h*(3.42+.78*sin(10.*h)),h*(1.72+.53*sin(14.*h))-.91*max(0.,1.-((h-.425)/.205)*((h-.425)/.205))*max(0.,1.-((h-.425)/.205)*((h-.425)/.205)),h*(2.91+.19*sin(13.*h))+(1.-smoothstep(48.9,49.,t))*4.);}
  P=p;gl_Position=matrix*vec4(p,1.);
 }
