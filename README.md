@@ -26,9 +26,9 @@
 
 ## 原件
 
-[主画 PNG](Denggao.png)　·　[下载 1080p MP4](https://github.com/wanglu2016/denggao/releases/download/v1.0/Denggao.mp4)　·　[下载 Blender 工程](https://github.com/wanglu2016/denggao/releases/download/v1.0/Denggao.blend)　·　[发行页](https://github.com/wanglu2016/denggao/releases/tag/v1.0)
+[主画 PNG](Denggao.png)　·　[下载 4K 原片 MP4](https://github.com/wanglu2016/denggao/releases/download/v1.0/Denggao.mp4?v=4k)　·　[下载 Blender 工程](https://github.com/wanglu2016/denggao/releases/download/v1.0/Denggao.blend)　·　[发行页](https://github.com/wanglu2016/denggao/releases/tag/v1.0)
 
-主画依据三维高台机位，以 AI 重绘为绢本设色风格。短片用真实三维网格逐帧渲染，1920 × 1080，24 帧／秒，共 1440 帧。网页播放 720p 副本。两者都带诗句和原创合成声景，猿啸为拟音。
+主画依据三维高台机位，以 AI 重绘为绢本设色风格。原片从三维网格逐帧渲染，原生 4K UHD（3840 × 2160），每秒 24 帧，60 秒共 1440 帧。网页在线播放保留 720p 版本。两者都带诗句和原创合成声景，猿啸为拟音。
 
 工程用 Blender 4.3.2 构建，包含 9 个分镜、3 个备用机位、形态键和打包音轨。打开时停在结尾的远景。回到第 1 帧后按空格播放，第 1292 帧看空盏。影片和网页共用几何数据与 GLSL 着色器。Blender 中的水面、雾和部分风动是可编辑的近似，直接按 F12 使用 Cycles，出图与成片有差别。
 
@@ -44,10 +44,10 @@
 python3 -m http.server 8080
 ```
 
-重建使用 Linux、Python 3.12、NumPy、SciPy、Pillow、ModernGL、Mesa EGL、FFmpeg（含 libass 和 libx264）、Noto Serif CJK SC 与 Blender 4.3.2。以下命令在新的工作目录内执行，父目录用于容纳中间文件及原件。
+重建使用 Linux、Python 3.12、NumPy、SciPy、Pillow、ModernGL、Mesa EGL、FFmpeg（含 libass 和 libx264）、Noto Serif CJK SC 与 Blender 4.3.2。以下命令在最新版 main 分支的仓库根目录内执行，父目录用于容纳中间文件及原件。发行页的 v1.0 源码快照保留首发版的渲染设置。
 
 ```bash
-mkdir -p ../frames
+mkdir -p ../frames-4k
 cat ridge-0{0,1,2,3,4} > gorge.gz
 python3 src/music.py
 ffmpeg -y -i ../sound.wav -c:a aac -b:a 160k sound.m4a
@@ -55,5 +55,7 @@ blender -b --factory-startup -Y --python-exit-code 1 -P src/blend.py
 python3 src/movie.py
 python3 src/finish.py
 ```
+
+原片由独立渲染器输出到 `../Denggao-4K.mp4`。Blender 工程保留原来的预览设置，不参与这条 4K 输出流程。渲染中断后，沿用同一个目录重跑最后两条命令即可。渲染器核对输入文件和已完成镜头，避免混入旧分辨率的缓存。
 
 若要改建场景，用 `python3 src/build.py` 生成网格与纹理，替代上面的拼接步骤。重新分段可用 `split -b 3700000 -d gorge.gz ridge-`，段数改变时同步修改 gorge.js。修改几何或镜头后要用新的空帧目录，渲染器会跳过已有的完整镜头。生成器、电影和网页同源，手动修改 .blend 不会自动回写网页。主画是独立插画，无法用这些命令重新生成。

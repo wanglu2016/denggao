@@ -16,7 +16,15 @@ def read():
 def init(w,h,samples=0):
  global ctx,light,mat,sky,main,terrain,bg,screen,mirror,tmp,img,depth
  ctx=gl.create_standalone_context(backend='egl');light=unit(A([.235,1,.236]))
- def prog(s):return ctx.program(vertex_shader='#version 330\n'+open(s+'.vert').read(),fragment_shader='#version 330\n'+open('common.glsl').read()+open(s+'.frag').read())
+ def prog(s):
+  prefix='#version 330\n'
+  vert=open(s+'.vert').read()
+  frag=open('common.glsl').read()+open(s+'.frag').read()
+  if s=='main':
+   # Keep per-object IDs constant across a triangle and match the WebGL shadow bias.
+   vert=vert.replace('out float type','flat out float type')
+   frag=frag.replace('in float type','flat in float type').replace('p.z-.00049','p.z-.00193')
+  return ctx.program(vertex_shader=prefix+vert,fragment_shader=prefix+frag)
  sky=prog('sky'); main=prog('main')
  data=list(read());v=np.concatenate([b for _,b,c in data]);i=np.concatenate([c+int(j) for (_,b,c),j in zip(data,np.cumsum([0]+[len(b) for a,b,c in data]))]).astype('I')
  buf=ctx.buffer(v);idx=ctx.buffer(i)
